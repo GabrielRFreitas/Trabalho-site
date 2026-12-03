@@ -6,13 +6,23 @@
     <meta name="description" content="Explore Brasil: destinos, roteiros e dicas para planejar sua próxima viagem.">
     <title>Dicas de viagem | Explore Brasil</title>
     <link rel="stylesheet" href="style.css">
+    <script src="tema.js"></script>
 </head>
 <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
     <header>
         <div class="container topo">
             <a class="marca" href="index.html">Explore <span>Brasil</span></a>
-            <nav aria-label="Menu principal">
+            <div class="topo-acoes">
+                <button class="icone-botao tema-botao" type="button" aria-pressed="false" aria-label="Ativar tema escuro" hidden>
+                    <svg class="icone-lua" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 14.5A9 9 0 0 1 9.5 3a9 9 0 1 0 11.5 11.5z"/></svg>
+                    <svg class="icone-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+                </button>
+                <button class="icone-botao menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu" hidden>
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+            <nav id="menu-principal" aria-label="Menu principal">
                 <a href="index.html">Início</a>
                 <a href="destinos.html">Destinos</a>
                 <a href="roteiros.html">Roteiros</a>
@@ -29,7 +39,25 @@
         </section>
         <section class="grade dupla" aria-label="Dicas para organizar a viagem">
             <article class="painel"><h2>Antes de sair</h2><h3>Planeje o básico</h3><ul><li>Defina quantos dias você tem disponíveis.</li><li>Separe um orçamento para transporte, hospedagem e alimentação.</li><li>Confira as reservas e os documentos necessários.</li><li>Anote o endereço da hospedagem.</li></ul></article>
-            <article class="painel"><h2>Na hora de fazer a mala</h2><h3>Leve o necessário</h3><ul><li>Escolha roupas de acordo com os passeios e o clima previsto.</li><li>Separe calçados confortáveis.</li><li>Leve itens de higiene pessoal e carregador.</li><li>Confira o limite de bagagem do transporte escolhido.</li></ul></article>
+            <article class="painel checklist">
+                <h2>Na hora de fazer a mala</h2>
+                <h3>Leve o necessário</h3>
+                <p class="nota">Marque o que já está na mala. A lista fica salva neste navegador.</p>
+                <ul id="checklist-mala" class="checklist-itens">
+                    <li><label><input type="checkbox" value="roupas"> Roupas de acordo com os passeios e o clima previsto</label></li>
+                    <li><label><input type="checkbox" value="calcados"> Calçados confortáveis</label></li>
+                    <li><label><input type="checkbox" value="documentos"> Documento com foto e cartões</label></li>
+                    <li><label><input type="checkbox" value="higiene"> Itens de higiene pessoal</label></li>
+                    <li><label><input type="checkbox" value="remedios"> Remédios de uso pessoal</label></li>
+                    <li><label><input type="checkbox" value="carregador"> Carregador do celular</label></li>
+                    <li><label><input type="checkbox" value="bagagem"> Limite de bagagem do transporte conferido</label></li>
+                </ul>
+                <div class="progresso">
+                    <progress id="checklist-progresso" value="0" max="7" aria-labelledby="checklist-texto"></progress>
+                    <p id="checklist-texto" role="status">0 de 7 itens na mala.</p>
+                </div>
+                <button id="checklist-limpar" class="botao botao-secundario" type="button" hidden>Desmarcar tudo</button>
+            </article>
             <article class="painel"><h2>Durante os passeios</h2><h3>Reserve tempo para aproveitar</h3><ul><li>Evite colocar muitas atividades no mesmo dia.</li><li>Tenha uma garrafa de água por perto.</li><li>Respeite as orientações dos locais visitados.</li><li>Deixe espaço no roteiro para descansar.</li></ul></article>
             <article class="painel"><h2>Cuide do lugar visitado</h2><h3>Viaje com responsabilidade</h3><ul><li>Descarte o lixo nos locais adequados.</li><li>Respeite a natureza e os animais.</li><li>Valorize o comércio e a cultura locais.</li><li>Peça autorização antes de fotografar outras pessoas.</li></ul></article>
         </section>
@@ -38,9 +66,10 @@
     <footer>
         <div class="container">
             <p><strong>Explore Brasil</strong> — descubra seu próximo destino.</p>
-            <p>Projeto acadêmico de HTML e CSS. Não realizamos vendas ou reservas.</p>
+            <p>Projeto acadêmico de HTML, CSS e JavaScript. Não realizamos vendas ou reservas.</p>
             <a href="https://www.visitbrasil.com/">Conheça o portal Visit Brasil</a>
         </div>
     </footer>
+    <script src="script.js"></script>
 </body>
 </html>

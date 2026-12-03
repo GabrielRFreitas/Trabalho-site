@@ -5,14 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Explore Brasil: destinos, roteiros e dicas para planejar sua próxima viagem.">
     <title>Destinos | Explore Brasil</title>
+    <link rel="stylesheet" href="lib/leaflet/leaflet.css">
     <link rel="stylesheet" href="style.css">
+    <script src="tema.js"></script>
 </head>
 <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
     <header>
         <div class="container topo">
             <a class="marca" href="index.html">Explore <span>Brasil</span></a>
-            <nav aria-label="Menu principal">
+            <div class="topo-acoes">
+                <button class="icone-botao tema-botao" type="button" aria-pressed="false" aria-label="Ativar tema escuro" hidden>
+                    <svg class="icone-lua" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 14.5A9 9 0 0 1 9.5 3a9 9 0 1 0 11.5 11.5z"/></svg>
+                    <svg class="icone-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+                </button>
+                <button class="icone-botao menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu" hidden>
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+            <nav id="menu-principal" aria-label="Menu principal">
                 <a href="index.html">Início</a>
                 <a href="destinos.html" aria-current="page">Destinos</a>
                 <a href="roteiros.html">Roteiros</a>
@@ -25,37 +36,47 @@
         <section class="introducao">
             <p class="etiqueta">Escolha seu próximo lugar</p>
             <h1>Destinos pelo Brasil</h1>
-            <p>Seis ideias de viagem para quem gosta de praia, serra ou natureza.</p>
-            <p class="nota">Fotos ilustrativas de paisagens; não são fotografias dos destinos apresentados.</p>
+            <p>Seis ideias de viagem para quem gosta de praia, serra ou natureza. Use os botões para ver só o estilo que combina com você.</p>
         </section>
-        <section id="praias">
-            <h2>Praias</h2>
-            <div class="grade dupla">
-                <article class="cartao"><img src="imagens/praia.jpg" alt="Praia de areia clara e águas azuis, imagem ilustrativa" loading="lazy"><div class="cartao-conteudo"><h3>Florianópolis — SC</h3><p>Uma ideia para quem quer combinar passeios pela cidade e dias perto do mar.</p><a href="roteiros.html#praia">Ver roteiro de praia</a></div></article>
-                <article class="cartao"><img src="imagens/praia.jpg" alt="Mar azul junto a uma praia, imagem ilustrativa" loading="lazy"><div class="cartao-conteudo"><h3>Porto de Galinhas — PE</h3><p>Uma opção para incluir passeios à beira-mar e momentos de descanso no planejamento.</p><a href="roteiros.html#praia">Ver roteiro de praia</a></div></article>
+        <section aria-labelledby="titulo-lista">
+            <h2 id="titulo-lista" class="visualmente-oculto">Lista de destinos</h2>
+            <div class="filtro" role="group" aria-label="Filtrar destinos por estilo" hidden>
+                <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+                <button type="button" data-filtro="praia" aria-pressed="false">Praias</button>
+                <button type="button" data-filtro="serra" aria-pressed="false">Serra</button>
+                <button type="button" data-filtro="natureza" aria-pressed="false">Natureza</button>
             </div>
+            <p id="filtro-status" class="nota" role="status"></p>
+            <div id="lista-destinos" class="grade tripla">
+                <article class="cartao" data-estilo="praia" data-lat="-27.5954" data-lng="-48.5480"><img src="imagens/destinos/florianopolis.jpg" alt="Vista do alto da Praia Brava, em Florianópolis, com mar azul, faixa de areia e morros verdes" loading="lazy"><div class="cartao-conteudo"><p class="selo selo-praia">Praia</p><h3>Florianópolis — SC</h3><p>Uma ideia para quem quer combinar passeios pela cidade e dias perto do mar.</p><a href="roteiros.html#praia">Ver roteiro de praia</a></div></article>
+                <article class="cartao" data-estilo="praia" data-lat="-8.5056" data-lng="-35.0019"><img src="imagens/destinos/porto-de-galinhas.jpg" alt="Jangada amarela de vela branca no mar de Porto de Galinhas, com coqueiros ao fundo" loading="lazy"><div class="cartao-conteudo"><p class="selo selo-praia">Praia</p><h3>Porto de Galinhas — PE</h3><p>Uma opção para incluir passeios à beira-mar e momentos de descanso no planejamento.</p><a href="roteiros.html#praia">Ver roteiro de praia</a></div></article>
+                <article class="cartao" data-estilo="serra" data-lat="-29.3790" data-lng="-50.8740"><img src="imagens/destinos/gramado.jpg" alt="Pedalinhos em forma de cisne no Lago Negro, em Gramado, cercado de araucárias" loading="lazy"><div class="cartao-conteudo"><p class="selo selo-serra">Serra</p><h3>Gramado — RS</h3><p>Uma sugestão para passear com calma e reservar tempo para cafés e gastronomia.</p><a href="roteiros.html#serra">Ver roteiro de serra</a></div></article>
+                <article class="cartao" data-estilo="serra" data-lat="-22.7394" data-lng="-45.5914"><img src="imagens/destinos/campos-do-jordao.jpg" alt="Vista aérea da Vila Capivari, em Campos do Jordão, com casas em estilo europeu entre árvores" loading="lazy"><div class="cartao-conteudo"><p class="selo selo-serra">Serra</p><h3>Campos do Jordão — SP</h3><p>Uma ideia para quem procura uma viagem com passeios urbanos e paisagens de serra.</p><a href="roteiros.html#serra">Ver roteiro de serra</a></div></article>
+                <article class="cartao" data-estilo="natureza" data-lat="-21.1261" data-lng="-56.4836"><img src="imagens/destinos/bonito.jpg" alt="Cachoeiras caindo em um lago de água verde cercado de mata em Bonito" loading="lazy"><div class="cartao-conteudo"><p class="selo selo-natureza">Natureza</p><h3>Bonito — MS</h3><p>Uma sugestão para pesquisar passeios ao ar livre e montar uma viagem próxima da natureza.</p><a href="roteiros.html#natureza">Ver roteiro de natureza</a></div></article>
+                <article class="cartao" data-estilo="natureza" data-lat="-14.1305" data-lng="-47.5100"><img src="imagens/destinos/chapada-dos-veadeiros.jpg" alt="Duas quedas d’água entre paredões de pedra e mata na Chapada dos Veadeiros" loading="lazy"><div class="cartao-conteudo"><p class="selo selo-natureza">Natureza</p><h3>Chapada dos Veadeiros — GO</h3><p>Uma ideia para quem deseja incluir caminhadas e paisagens naturais no roteiro.</p><a href="roteiros.html#natureza">Ver roteiro de natureza</a></div></article>
+            </div>
+            <p class="nota">Créditos das fotografias no arquivo README do projeto.</p>
         </section>
-        <section id="serra">
-            <h2>Serra</h2>
-            <div class="grade dupla">
-                <article class="cartao"><img src="imagens/montanha.jpg" alt="Montanhas rochosas, imagem ilustrativa da categoria serra" loading="lazy"><div class="cartao-conteudo"><h3>Gramado — RS</h3><p>Uma sugestão para passear com calma e reservar tempo para cafés e gastronomia.</p><a href="roteiros.html#serra">Ver roteiro de serra</a></div></article>
-                <article class="cartao"><img src="imagens/montanha.jpg" alt="Paisagem montanhosa, imagem ilustrativa da categoria serra" loading="lazy"><div class="cartao-conteudo"><h3>Campos do Jordão — SP</h3><p>Uma ideia para quem procura uma viagem com passeios urbanos e paisagens de serra.</p><a href="roteiros.html#serra">Ver roteiro de serra</a></div></article>
-            </div>
-        </section>
-        <section id="natureza">
-            <h2>Natureza</h2>
-            <div class="grade dupla">
-                <article class="cartao"><img src="imagens/natureza.jpg" alt="Floresta iluminada pelo sol, imagem ilustrativa" loading="lazy"><div class="cartao-conteudo"><h3>Bonito — MS</h3><p>Uma sugestão para pesquisar passeios ao ar livre e montar uma viagem próxima da natureza.</p><a href="roteiros.html#natureza">Ver roteiro de natureza</a></div></article>
-                <article class="cartao"><img src="imagens/natureza.jpg" alt="Árvores e vegetação de uma floresta, imagem ilustrativa" loading="lazy"><div class="cartao-conteudo"><h3>Chapada dos Veadeiros — GO</h3><p>Uma ideia para quem deseja incluir caminhadas e paisagens naturais no roteiro.</p><a href="roteiros.html#natureza">Ver roteiro de natureza</a></div></article>
-            </div>
+        <section aria-labelledby="titulo-mapa">
+            <h2 id="titulo-mapa">Os destinos no mapa</h2>
+            <p>Clique em um marcador para ver o nome do destino e o roteiro sugerido. O mapa acompanha o filtro escolhido acima.</p>
+            <ul class="mapa-legenda" aria-label="Legenda do mapa">
+                <li><span class="legenda-praia"></span> Praia</li>
+                <li><span class="legenda-serra"></span> Serra</li>
+                <li><span class="legenda-natureza"></span> Natureza</li>
+            </ul>
+            <div id="mapa-destinos" class="mapa" role="region" aria-label="Mapa interativo com os seis destinos"></div>
+            <p id="mapa-aviso" class="nota" hidden>Não foi possível carregar o mapa. Verifique sua conexão com a internet.</p>
         </section>
     </main>
     <footer>
         <div class="container">
             <p><strong>Explore Brasil</strong> — descubra seu próximo destino.</p>
-            <p>Projeto acadêmico de HTML e CSS. Não realizamos vendas ou reservas.</p>
+            <p>Projeto acadêmico de HTML, CSS e JavaScript. Não realizamos vendas ou reservas.</p>
             <a href="https://www.visitbrasil.com/">Conheça o portal Visit Brasil</a>
         </div>
     </footer>
+    <script src="lib/leaflet/leaflet.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
